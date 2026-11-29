@@ -855,9 +855,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      ai_budget_spent_usd: { Args: never; Returns: number }
       demo_replace_essays: {
         Args: { p_essays: Json; p_user_id: string }
         Returns: number
+      }
+      reserve_ai_usage: {
+        Args: { p_estimate_usd?: number; p_feature: string; p_user: string }
+        Returns: Json
       }
     }
     Enums: {

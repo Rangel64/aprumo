@@ -1,0 +1,435 @@
+{
+  "demoAccountEssays": [
+    {
+      "topicSlug": "acesso-a-leitura-no-bairro",
+      "part": "introduction",
+      "body": "Em muitas cidades brasileiras, crianças crescem sem uma biblioteca por perto e conhecem poucos livros fora da escola. Essa distância dificulta a criação do hábito de leitura, que depende de contato frequente com histórias. Nesse contexto, ampliar o acesso à leitura nas comunidades exige enfrentar tanto a falta de espaços públicos quanto a pouca divulgação das iniciativas que os próprios moradores já organizam.",
+      "feedback": {
+        "isEstimate": true,
+        "disclaimer": "Esta nota é uma estimativa feita por inteligência artificial com base nas 5 competências do ENEM. Não é a nota oficial e pode diferir da correção de uma banca humana. Use como orientação de estudo.",
+        "promptVersion": "essay-feedback@v1",
+        "modelKey": "exemplo-manual",
+        "part": "introduction",
+        "competencies": [
+          {
+            "id": 1,
+            "name": "Demonstrar domínio da modalidade escrita formal da língua portuguesa.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "A escrita segue a norma formal, com períodos claros e pontuação adequada."
+            ],
+            "improvements": [
+              "Releia os períodos mais longos e veja se alguma ideia merece uma frase própria."
+            ],
+            "evidence": []
+          },
+          {
+            "id": 2,
+            "name": "Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "O recorte do tema aparece logo no começo e a tese é identificável."
+            ],
+            "improvements": [
+              "Pense em um repertório de outra área que ajude a sustentar o ponto de vista."
+            ],
+            "evidence": [
+              "ampliar o acesso à leitura nas comunidades"
+            ]
+          },
+          {
+            "id": 3,
+            "name": "Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "A tese antecipa dois caminhos de argumentação que podem organizar o texto."
+            ],
+            "improvements": [
+              "Confira se os dois desenvolvimentos vão tratar exatamente dos caminhos anunciados."
+            ],
+            "evidence": [
+              "a falta de espaços públicos"
+            ]
+          },
+          {
+            "id": 4,
+            "name": "Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação.",
+            "assessable": true,
+            "scoreEstimate": 120,
+            "strengths": [
+              "Há retomada das ideias entre as frases."
+            ],
+            "improvements": [
+              "Varie os elos entre o segundo e o terceiro período, mostrando a relação lógica que você quer."
+            ],
+            "evidence": [
+              "Nesse contexto"
+            ]
+          },
+          {
+            "id": 5,
+            "name": "Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos.",
+            "assessable": false,
+            "scoreEstimate": null,
+            "strengths": [],
+            "improvements": [],
+            "evidence": []
+          }
+        ],
+        "totalEstimate": 600,
+        "summary": "Boa abertura, com tese visível. Trabalhe um repertório e a ligação entre os períodos antes de seguir para o desenvolvimento.",
+        "weakCompetencies": [
+          4
+        ],
+        "suggestions": []
+      }
+    },
+    {
+      "topicSlug": "uso-consciente-de-telas",
+      "part": "conclusion",
+      "body": "Portanto, o uso das telas por crianças e jovens precisa de orientação, e não apenas de proibição. Para isso, as escolas devem promover rodas de conversa mensais com as famílias, conduzidas por professores, a fim de construir combinados sobre horários de uso. Assim, os estudantes podem dormir melhor, concentrar-se nas aulas e participar das decisões que afetam a própria rotina.",
+      "feedback": {
+        "isEstimate": true,
+        "disclaimer": "Esta nota é uma estimativa feita por inteligência artificial com base nas 5 competências do ENEM. Não é a nota oficial e pode diferir da correção de uma banca humana. Use como orientação de estudo.",
+        "promptVersion": "essay-feedback@v1",
+        "modelKey": "exemplo-manual",
+        "part": "conclusion",
+        "competencies": [
+          {
+            "id": 1,
+            "name": "Demonstrar domínio da modalidade escrita formal da língua portuguesa.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "Texto em registro formal, sem desvios que atrapalhem a leitura."
+            ],
+            "improvements": [
+              "Revise a pontuação do segundo período, que reúne várias informações."
+            ],
+            "evidence": []
+          },
+          {
+            "id": 2,
+            "name": "Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo.",
+            "assessable": false,
+            "scoreEstimate": null,
+            "strengths": [],
+            "improvements": [],
+            "evidence": []
+          },
+          {
+            "id": 3,
+            "name": "Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista.",
+            "assessable": false,
+            "scoreEstimate": null,
+            "strengths": [],
+            "improvements": [],
+            "evidence": []
+          },
+          {
+            "id": 4,
+            "name": "Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "Os conectivos marcam bem a conclusão e a consequência."
+            ],
+            "improvements": [
+              "Observe se cada elo escolhido expressa a relação que você pretende."
+            ],
+            "evidence": [
+              "Portanto",
+              "Para isso"
+            ]
+          },
+          {
+            "id": 5,
+            "name": "Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "A proposta apresenta agente, ação, meio e finalidade, respeitando os direitos humanos."
+            ],
+            "improvements": [
+              "Acrescente um detalhamento sobre um dos elementos, explicando como ele funcionaria na prática."
+            ],
+            "evidence": [
+              "as escolas devem promover rodas de conversa mensais com as famílias"
+            ]
+          }
+        ],
+        "totalEstimate": 480,
+        "summary": "Conclusão com proposta bem encaminhada. O próximo passo é detalhar um dos elementos da intervenção.",
+        "weakCompetencies": [],
+        "suggestions": []
+      }
+    }
+  ],
+  "fallbackExamples": [
+    {
+      "example_key": "exemplo-introducao",
+      "topicSlug": "mobilidade-urbana-e-qualidade-de-vida",
+      "part": "introduction",
+      "body": "O trajeto entre casa, escola e trabalho ocupa uma parte grande do dia de quem vive nas cidades brasileiras. Quando o transporte é lento e as calçadas são ruins, sobra menos tempo para descansar, estudar e conviver. Dessa forma, a mobilidade urbana deve ser tratada como uma questão de qualidade de vida, e não somente de trânsito.",
+      "feedback": {
+        "isEstimate": true,
+        "disclaimer": "Esta nota é uma estimativa feita por inteligência artificial com base nas 5 competências do ENEM. Não é a nota oficial e pode diferir da correção de uma banca humana. Use como orientação de estudo.",
+        "promptVersion": "essay-feedback@v1",
+        "modelKey": "exemplo-manual",
+        "part": "introduction",
+        "competencies": [
+          {
+            "id": 1,
+            "name": "Demonstrar domínio da modalidade escrita formal da língua portuguesa.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "Frases claras e em registro formal."
+            ],
+            "improvements": [
+              "Releia o texto atento à escolha de palavras muito genéricas."
+            ],
+            "evidence": [
+              "as calçadas são ruins"
+            ]
+          },
+          {
+            "id": 2,
+            "name": "Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "O tema é abordado por completo, ligando deslocamento e qualidade de vida."
+            ],
+            "improvements": [
+              "Traga um repertório que fortaleça o ponto de vista."
+            ],
+            "evidence": []
+          },
+          {
+            "id": 3,
+            "name": "Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista.",
+            "assessable": true,
+            "scoreEstimate": 120,
+            "strengths": [
+              "O ponto de vista está declarado."
+            ],
+            "improvements": [
+              "Anuncie quais argumentos vão sustentar a sua posição no restante do texto."
+            ],
+            "evidence": [
+              "deve ser tratada como uma questão de qualidade de vida"
+            ]
+          },
+          {
+            "id": 4,
+            "name": "Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "Os períodos se ligam com clareza."
+            ],
+            "improvements": [
+              "Procure outras formas de retomar o assunto sem repetir os mesmos termos."
+            ],
+            "evidence": [
+              "Dessa forma"
+            ]
+          },
+          {
+            "id": 5,
+            "name": "Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos.",
+            "assessable": false,
+            "scoreEstimate": null,
+            "strengths": [],
+            "improvements": [],
+            "evidence": []
+          }
+        ],
+        "totalEstimate": 600,
+        "summary": "Introdução que cobre o tema. Deixe mais evidente quais argumentos virão em seguida.",
+        "weakCompetencies": [
+          3
+        ],
+        "suggestions": []
+      }
+    },
+    {
+      "example_key": "exemplo-desenvolvimento",
+      "topicSlug": "uso-consciente-de-telas",
+      "part": "development",
+      "body": "Em primeiro lugar, o excesso de telas atrapalha o sono de crianças e adolescentes. Quando o celular fica ao lado da cama, é comum que o jovem durma mais tarde e acorde cansado, o que reduz a atenção durante as aulas. Além disso, muitos adultos também permanecem conectados durante as refeições, e esse exemplo enfraquece qualquer combinado feito dentro de casa.",
+      "feedback": {
+        "isEstimate": true,
+        "disclaimer": "Esta nota é uma estimativa feita por inteligência artificial com base nas 5 competências do ENEM. Não é a nota oficial e pode diferir da correção de uma banca humana. Use como orientação de estudo.",
+        "promptVersion": "essay-feedback@v1",
+        "modelKey": "exemplo-manual",
+        "part": "development",
+        "competencies": [
+          {
+            "id": 1,
+            "name": "Demonstrar domínio da modalidade escrita formal da língua portuguesa.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "Boa organização das frases e registro formal."
+            ],
+            "improvements": [
+              "Confira a extensão do segundo período e se as vírgulas ajudam a leitura."
+            ],
+            "evidence": []
+          },
+          {
+            "id": 2,
+            "name": "Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo.",
+            "assessable": true,
+            "scoreEstimate": 120,
+            "strengths": [
+              "O parágrafo se mantém dentro do tema."
+            ],
+            "improvements": [
+              "Apoie o argumento em um conhecimento de outra área, explicando a ligação com a sua tese."
+            ],
+            "evidence": []
+          },
+          {
+            "id": 3,
+            "name": "Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista.",
+            "assessable": true,
+            "scoreEstimate": 120,
+            "strengths": [
+              "Há relação de causa e efeito entre o uso do celular e a atenção."
+            ],
+            "improvements": [
+              "O segundo argumento aparece rápido: desenvolva como ele se liga ao primeiro antes de passar adiante."
+            ],
+            "evidence": [
+              "esse exemplo enfraquece qualquer combinado"
+            ]
+          },
+          {
+            "id": 4,
+            "name": "Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "Conectivos adequados para somar e ordenar ideias."
+            ],
+            "improvements": [
+              "Feche o parágrafo retomando o ponto de vista que ele defende."
+            ],
+            "evidence": [
+              "Em primeiro lugar",
+              "Além disso"
+            ]
+          },
+          {
+            "id": 5,
+            "name": "Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos.",
+            "assessable": false,
+            "scoreEstimate": null,
+            "strengths": [],
+            "improvements": [],
+            "evidence": []
+          }
+        ],
+        "totalEstimate": 560,
+        "summary": "Argumentos pertinentes. Aprofunde o repertório e feche o parágrafo ligando as duas ideias à tese.",
+        "weakCompetencies": [
+          2,
+          3
+        ],
+        "suggestions": []
+      }
+    },
+    {
+      "example_key": "exemplo-conclusao",
+      "topicSlug": "acesso-a-leitura-no-bairro",
+      "part": "conclusion",
+      "body": "Portanto, o acesso à leitura nas comunidades brasileiras ainda é limitado e precisa ser ampliado. É necessário que o poder público faça alguma coisa para mudar essa realidade, pois a leitura é importante para a formação das pessoas. Caso nada seja feito, muitos moradores continuarão distantes dos livros e das oportunidades que eles abrem.",
+      "feedback": {
+        "isEstimate": true,
+        "disclaimer": "Esta nota é uma estimativa feita por inteligência artificial com base nas 5 competências do ENEM. Não é a nota oficial e pode diferir da correção de uma banca humana. Use como orientação de estudo.",
+        "promptVersion": "essay-feedback@v1",
+        "modelKey": "exemplo-manual",
+        "part": "conclusion",
+        "competencies": [
+          {
+            "id": 1,
+            "name": "Demonstrar domínio da modalidade escrita formal da língua portuguesa.",
+            "assessable": true,
+            "scoreEstimate": 160,
+            "strengths": [
+              "Registro formal e frases compreensíveis."
+            ],
+            "improvements": [
+              "Substitua expressões vagas por palavras mais precisas, escolhidas por você."
+            ],
+            "evidence": [
+              "faça alguma coisa"
+            ]
+          },
+          {
+            "id": 2,
+            "name": "Compreender a proposta de redação e aplicar conceitos das várias áreas de conhecimento para desenvolver o tema, dentro dos limites estruturais do texto dissertativo-argumentativo.",
+            "assessable": false,
+            "scoreEstimate": null,
+            "strengths": [],
+            "improvements": [],
+            "evidence": []
+          },
+          {
+            "id": 3,
+            "name": "Selecionar, relacionar, organizar e interpretar informações, fatos, opiniões e argumentos em defesa de um ponto de vista.",
+            "assessable": false,
+            "scoreEstimate": null,
+            "strengths": [],
+            "improvements": [],
+            "evidence": []
+          },
+          {
+            "id": 4,
+            "name": "Demonstrar conhecimento dos mecanismos linguísticos necessários para a construção da argumentação.",
+            "assessable": true,
+            "scoreEstimate": 120,
+            "strengths": [
+              "O início sinaliza que o texto está sendo concluído."
+            ],
+            "improvements": [
+              "Releia as ligações entre os períodos e verifique se há avanço de uma ideia para a outra."
+            ],
+            "evidence": [
+              "Portanto"
+            ]
+          },
+          {
+            "id": 5,
+            "name": "Elaborar proposta de intervenção para o problema abordado, respeitando os direitos humanos.",
+            "assessable": true,
+            "scoreEstimate": 40,
+            "strengths": [
+              "Um agente é mencionado."
+            ],
+            "improvements": [
+              "Defina a ação concreta, o meio de execução, o efeito esperado e um detalhamento.",
+              "Constatar o problema ainda não é propor uma intervenção."
+            ],
+            "evidence": [
+              "o poder público faça alguma coisa"
+            ]
+          }
+        ],
+        "totalEstimate": 320,
+        "summary": "A retomada está presente, mas a proposta ainda é genérica. Comece definindo a ação e o meio de executá-la.",
+        "weakCompetencies": [
+          5,
+          4
+        ],
+        "suggestions": []
+      }
+    }
+  ]
+}

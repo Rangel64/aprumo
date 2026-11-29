@@ -8,21 +8,18 @@ const NO_STORE = { "Cache-Control": "no-store" } as const;
 
 // O PostgREST limita cada resposta (padrão 1000 linhas): lemos ai_usage em lotes.
 const PAGE_SIZE = 1000;
-// Espelha a regra de contagem do gasto (schema.sql, ai_usage; reserve_ai_usage, T18):
-// 'succeeded' e 'failed' sempre contam; 'reserved' só vale por 3 min.
-const RESERVED_TTL_MS = 3 * 60 * 1000;
+// Espelha ai_budget_spent_usd (migration 0003, T18): toda linha conta no gasto, inclusive
+// 'reserved' vencida (vale a estimativa, porque o provedor pode ter cobrado).
 
 type SupabaseAdmin = ReturnType<typeof createAdminClient>;
 
 /** Soma cost_usd paginando com .range(); lança em erro ou valor inválido. */
 async function sumAiUsage(supabase: SupabaseAdmin): Promise<number> {
-  const cutoff = new Date(Date.now() - RESERVED_TTL_MS).toISOString();
   let spent = 0;
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await supabase
       .from("ai_usage")
       .select("cost_usd")
-      .or(`status.neq.reserved,created_at.gt.${cutoff}`)
       .order("id") // ordem estável entre as páginas
       .range(from, from + PAGE_SIZE - 1);
     if (error) throw new Error("db");
