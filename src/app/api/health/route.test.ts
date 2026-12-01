@@ -7,7 +7,7 @@ let configResult: Result;
 let usageRows: { cost_usd: unknown }[];
 let usageError: unknown;
 let ranges: [number, number][];
-let orFilters: string[];
+let filters: string[];
 
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminClient: () => ({
@@ -15,11 +15,11 @@ vi.mock("@/lib/supabase/admin", () => ({
       if (table === "app_config") {
         return { select: () => ({ in: () => Promise.resolve(configResult) }) };
       }
-      // ai_usage: select().or().order().range() paginado.
+      // ai_usage: select().order().range() paginado.
       const chain = {
         select: () => chain,
         or: (f: string) => {
-          orFilters.push(f);
+          filters.push(f);
           return chain;
         },
         order: () => chain,
@@ -49,7 +49,7 @@ beforeEach(() => {
   usageRows = [{ cost_usd: 1.5 }, { cost_usd: "0.25" }];
   usageError = null;
   ranges = [];
-  orFilters = [];
+  filters = [];
   process.env.VERCEL_GIT_COMMIT_SHA = "abc123";
 });
 
@@ -70,10 +70,9 @@ describe("GET /api/health", () => {
     expect(body.ai.budgetRemainingUsd).toBe(8.25);
   });
 
-  it("ignora 'reserved' com mais de 3 min no filtro da consulta", async () => {
+  it("soma todas as linhas: reserva vencida continua no gasto (sem filtro por status)", async () => {
     await GET();
-    expect(orFilters).toHaveLength(1);
-    expect(orFilters[0]).toMatch(/^status\.neq\.reserved,created_at\.gt\.\d{4}-\d{2}-\d{2}T/);
+    expect(filters).toEqual([]);
   });
 
   it("pagina ai_usage: 2500 linhas de 0.001 em 3 páginas; 10 - 2.5 = 7.5", async () => {
