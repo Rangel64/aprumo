@@ -2,7 +2,8 @@
 
 ## [Não lançado]
 ### Adicionado
-- T18 (KAN-49, US-042 e US-043) em andamento, em PR aguardando merge: rota POST /api/essays/feedback com limite diário, teto global e kill switch (migration 0003), pós-validação do retorno e redações fictícias da demo; testado em unitário e em Supabase local com IA fake; migration não aplicada no aprumo-dev; achados do revisor corrigidos (M-059, M-060)
+- T19 (KAN-50, US-042 e US-043): telas /redacao e /redacao/[id] com IA fake, 3 partes, aviso de demonstraÃ§Ã£o e e2e 29 de 29 em Supabase local (M-061)
+- T18 (KAN-49, US-042 e US-043) mergeada (PR 20, 437026e): rota POST /api/essays/feedback com limite diário, teto global e kill switch (migration 0003), pós-validação do retorno e redações fictícias da demo; testado em unitário e em Supabase local com IA fake; migration não aplicada no aprumo-dev; achados do revisor corrigidos (M-059, M-060)
 - T11 (KAN-42, US-016) fechada: PR #19 mergeado (merge de0b6d5) e aceito pelo PO em 2026-11-26; cronograma mínimo em /cronograma; D-064 resolvida pelo aceite do PR; US-016 feita (M-058)
 - T11 (KAN-42, US-016) implementada e verificada na branch faixa-b/KAN-42-cronograma, aguardando PR e aceite do PO: tela /cronograma (lista do dia e da semana, disponibilidade, regerar, "Começar sessão", aviso de prazo em risco e estados de vazio e erro) e e2e de 3 testes; verificação em Supabase local com 424 testes, build e e2e 21 de 21; US-016 segue não feita (M-057)
 - T11 (KAN-42, US-016) em andamento: backend e domínio do cronograma na branch faixa-b/KAN-42-cronograma, sem PR (buildSchedule, saveAvailability, generateSchedule e getScheduleView, com testes unitários); tela /cronograma pendente; US-016 segue não feita (M-055)

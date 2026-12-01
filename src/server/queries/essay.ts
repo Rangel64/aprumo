@@ -1,8 +1,16 @@
 import "server-only";
-import type { EssaySuggestion } from "@/contracts/essay";
+import { z } from "zod";
+import {
+  ESSAY_PARTS,
+  EssayFeedbackSchema,
+  type EssayFeedback,
+  type EssayPart,
+  type EssaySuggestion,
+} from "@/contracts/essay";
 import type { EssayQuota } from "@/contracts/views";
 import { buildEssayQuota, RESERVATION_TTL_MS, resolveDailyLimit } from "@/domain/quota";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { createClient } from "@/lib/supabase/server";
 import { getAppConfig } from "@/server/config";
 import { localDateIso } from "@/server/demo-reset";
 
@@ -74,4 +82,108 @@ export async function getCompetencySuggestions(
         title: row.contents!.title,
       })),
   );
+}
+
+// ---- Telas (T19): sempre pela sessão do aluno, com a RLS ----
+
+export interface EssayTopicView {
+  id: string;
+  title: string;
+  motivatingText: string;
+  sourceCitation: string | null;
+}
+
+export async function getEssayTopics(): Promise<EssayTopicView[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("essay_topics")
+    .select("id, title, motivating_text, source_citation")
+    .order("slug");
+  if (error) throw new Error("Falha ao carregar os temas de redação");
+  return (data ?? []).map((t) => ({
+    id: t.id,
+    title: t.title,
+    motivatingText: t.motivating_text,
+    sourceCitation: t.source_citation,
+  }));
+}
+
+export interface EssayHistoryItem {
+  id: string;
+  part: EssayPart;
+  topicTitle: string;
+  createdAt: string;
+}
+
+export interface EssayHistory {
+  /** Partes com retorno concluído, em qualquer tema. */
+  practiced: EssayPart[];
+  recent: EssayHistoryItem[];
+}
+
+export const RECENT_ESSAYS = 5;
+
+/** Redações do aluno com retorno concluído. */
+export async function getEssayHistory(userId: string): Promise<EssayHistory> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("essay_submissions")
+    .select("id, part, created_at, essay_topics(title)")
+    .eq("user_id", userId)
+    .eq("status", "completed")
+    .order("created_at", { ascending: false });
+  if (error) throw new Error("Falha ao carregar suas redações");
+  const rows = data ?? [];
+  return {
+    practiced: ESSAY_PARTS.filter((p) => rows.some((r) => r.part === p)),
+    recent: rows.slice(0, RECENT_ESSAYS).map((r) => ({
+      id: r.id,
+      part: r.part as EssayPart,
+      topicTitle: r.essay_topics?.title ?? "",
+      createdAt: r.created_at,
+    })),
+  };
+}
+
+export interface EssaySubmissionView {
+  id: string;
+  status: "pending" | "completed" | "failed";
+  part: EssayPart;
+  body: string;
+  topicTitle: string;
+  createdAt: string;
+  feedback: EssayFeedback | null;
+}
+
+/** Uma redação do próprio aluno; `null` se não existir ou for de outra pessoa. */
+export async function getEssaySubmission(
+  submissionId: string,
+  userId: string,
+): Promise<EssaySubmissionView | null> {
+  if (!z.uuid().safeParse(submissionId).success) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("essay_submissions")
+    .select("id, status, part, body, created_at, essay_topics(title), essay_feedbacks(payload)")
+    .eq("id", submissionId)
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) throw new Error("Falha ao carregar a redação");
+  if (!data) return null;
+
+  // A relação é 1 para 1 (submission_id único), mas o cliente pode devolver lista.
+  const embedded: unknown = data.essay_feedbacks;
+  const row = (Array.isArray(embedded) ? embedded[0] : embedded) as { payload: unknown } | null | undefined;
+  const feedback = row ? EssayFeedbackSchema.safeParse(row.payload) : null;
+  if (feedback && !feedback.success) throw new Error("Retorno de redação em formato inválido");
+
+  return {
+    id: data.id,
+    status: data.status as EssaySubmissionView["status"],
+    part: data.part as EssayPart,
+    body: data.body,
+    topicTitle: data.essay_topics?.title ?? "",
+    createdAt: data.created_at,
+    feedback: feedback?.data ?? null,
+  };
 }
