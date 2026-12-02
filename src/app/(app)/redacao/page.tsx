@@ -3,11 +3,12 @@ import { redirect } from "next/navigation";
 import { Card } from "@/components/ui";
 import { ROUTES } from "@/contracts/routes";
 import { EssayForm } from "@/features/essay/EssayForm";
-import { formatDay, PART_INFO, sampleNotice } from "@/features/essay/essay-model";
+import { EssayExample } from "@/features/essay/EssayExample";
+import { formatDay, PART_INFO, sampleNotice, showExample } from "@/features/essay/essay-model";
 import { createClient } from "@/lib/supabase/server";
 import { readEssayAiConfig } from "@/server/ai/server";
 import { getAppConfig } from "@/server/config";
-import { getEssayHistory, getEssayQuota, getEssayTopics } from "@/server/queries/essay";
+import { getEssayHistory, getEssayQuota, getEssayTopics, getFallbackExample } from "@/server/queries/essay";
 
 export default async function Page() {
   const supabase = await createClient();
@@ -22,6 +23,9 @@ export default async function Page() {
     getAppConfig(),
     getEssayHistory(user.id),
   ]);
+  // IA desligada ou teto atingido: aviso (no formulário) e um exemplo gravado, sem erro técnico.
+  // O exemplo é opcional: falha ao ler não derruba a tela.
+  const example = showExample(quota) ? await getFallbackExample().catch(() => null) : null;
   // Em modo fake a tela avisa antes do envio (R-20).
   const notice = readEssayAiConfig(process.env).provider === "fake" ? sampleNotice("fake") : null;
 
@@ -50,6 +54,8 @@ export default async function Page() {
           <p className="text-muted">Ainda não há temas de redação disponíveis.</p>
         </Card>
       )}
+
+      {example && <EssayExample example={example} />}
 
       {history.recent.length > 0 && (
         <section aria-labelledby="recentes-titulo" className="flex flex-col gap-3">

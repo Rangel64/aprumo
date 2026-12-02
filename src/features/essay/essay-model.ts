@@ -1,5 +1,5 @@
 import { ERROR_CODES, type ErrorCode } from "@/contracts/errors";
-import type { EssayPart } from "@/contracts/essay";
+import type { EssayPart, EssaySuggestion } from "@/contracts/essay";
 import type { EssayQuota } from "@/contracts/views";
 
 /** Regras puras das telas de redação (T19). O servidor revalida tudo. */
@@ -44,11 +44,12 @@ export function textProblem(text: string, min: number, max: number): string | nu
 
 /** Motivo para não deixar enviar, ou `null`. */
 export function blockReason(quota: EssayQuota): string | null {
-  if (quota.remaining <= 0) {
-    return "Você usou todos os retornos de redação de hoje. Volte amanhã.";
-  }
+  // A indisponibilidade vem primeiro: com a IA fora do ar o "volte amanhã" seria enganoso.
   if (!quota.globalAvailable) {
     return "A correção por IA está indisponível no momento. Nenhum uso será consumido.";
+  }
+  if (quota.remaining <= 0) {
+    return "Você usou todos os retornos de redação de hoje. Volte amanhã.";
   }
   return null;
 }
@@ -118,4 +119,28 @@ export function formatDay(iso: string): string {
     hour: "2-digit",
     minute: "2-digit",
   }).format(new Date(iso));
+}
+
+/** Com IA desligada ou teto global atingido a tela mostra um exemplo gravado (T20). */
+export function showExample(quota: EssayQuota): boolean {
+  return !quota.globalAvailable;
+}
+
+export interface SuggestionGroup {
+  competency: EssaySuggestion["competency"];
+  items: EssaySuggestion[];
+}
+
+/** Agrupa por competência, na ordem em que aparecem, sem repetir o mesmo conteúdo no grupo. */
+export function groupSuggestions(suggestions: readonly EssaySuggestion[]): SuggestionGroup[] {
+  const groups: SuggestionGroup[] = [];
+  for (const s of suggestions) {
+    let group = groups.find((g) => g.competency === s.competency);
+    if (!group) {
+      group = { competency: s.competency, items: [] };
+      groups.push(group);
+    }
+    if (!group.items.some((i) => i.slug === s.slug)) group.items.push(s);
+  }
+  return groups;
 }

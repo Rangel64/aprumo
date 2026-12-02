@@ -187,3 +187,41 @@ export async function getEssaySubmission(
     feedback: feedback?.data ?? null,
   };
 }
+
+// ---- Exemplo gravado (T20): reserva para IA desligada ou teto atingido ----
+
+export interface EssayExampleView {
+  part: EssayPart;
+  topicTitle: string;
+  body: string;
+  feedback: EssayFeedback;
+}
+
+/**
+ * Primeira reserva (`is_example=true`) com retorno válido. Só no servidor, com a service role: a
+ * RLS esconde as reservas do aluno. `null` se não houver nenhuma; lança em falha de leitura.
+ */
+export async function getFallbackExample(): Promise<EssayExampleView | null> {
+  const { data, error } = await createAdminClient()
+    .from("essay_submissions")
+    .select("part, body, example_key, essay_topics(title), essay_feedbacks(payload)")
+    .eq("is_example", true)
+    .eq("status", "completed")
+    .order("example_key")
+    .limit(10);
+  if (error) throw new Error("Falha ao ler o exemplo de redação");
+
+  for (const row of data ?? []) {
+    const embedded: unknown = row.essay_feedbacks;
+    const fb = (Array.isArray(embedded) ? embedded[0] : embedded) as { payload: unknown } | null | undefined;
+    const parsed = fb ? EssayFeedbackSchema.safeParse(fb.payload) : null;
+    if (!parsed?.success) continue;
+    return {
+      part: row.part as EssayPart,
+      topicTitle: row.essay_topics?.title ?? "",
+      body: row.body,
+      feedback: parsed.data,
+    };
+  }
+  return null;
+}

@@ -2,6 +2,7 @@
 
 ## [Não lançado]
 ### Adicionado
+- T20 (KAN-51, US-043 e US-044): sugestÃµes de conteÃºdo do Mapa para competÃªncia fraca com Adicionar Ã  Jornada e exemplo gravado quando a IA estÃ¡ desligada ou o teto foi atingido; e2e 32 de 32 em Supabase local; kill switch no aprumo-dev nÃ£o verificado (M-062)
 - T19 (KAN-50, US-042 e US-043): telas /redacao e /redacao/[id] com IA fake, 3 partes, aviso de demonstraÃ§Ã£o e e2e 29 de 29 em Supabase local (M-061)
 - T18 (KAN-49, US-042 e US-043) mergeada (PR 20, 437026e): rota POST /api/essays/feedback com limite diário, teto global e kill switch (migration 0003), pós-validação do retorno e redações fictícias da demo; testado em unitário e em Supabase local com IA fake; migration não aplicada no aprumo-dev; achados do revisor corrigidos (M-059, M-060)
 - T11 (KAN-42, US-016) fechada: PR #19 mergeado (merge de0b6d5) e aceito pelo PO em 2026-11-26; cronograma mínimo em /cronograma; D-064 resolvida pelo aceite do PR; US-016 feita (M-058)

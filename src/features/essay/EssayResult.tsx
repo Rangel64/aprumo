@@ -1,9 +1,17 @@
 import { Card, Chip } from "@/components/ui";
 import type { EssayCompetency, EssayFeedback } from "@/contracts/essay";
+import { EssaySuggestions } from "./EssaySuggestions";
 import { sampleNotice } from "./essay-model";
 
 /** Retorno pelas 5 competências (US-042, US-043): toda nota rotulada como estimativa (RN-014). */
-export function EssayResult({ feedback }: { feedback: EssayFeedback }) {
+export function EssayResult({
+  feedback,
+  showSuggestions = true,
+}: {
+  feedback: EssayFeedback;
+  /** Falso no exemplo gravado: ele não é uma redação do aluno. */
+  showSuggestions?: boolean;
+}) {
   const assessed = feedback.competencies.filter((c) => c.assessable).length;
   const notice = sampleNotice(feedback.modelKey);
 
@@ -36,6 +44,8 @@ export function EssayResult({ feedback }: { feedback: EssayFeedback }) {
           </li>
         ))}
       </ul>
+
+      {showSuggestions && <EssaySuggestions suggestions={feedback.suggestions} />}
     </div>
   );
 }

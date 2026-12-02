@@ -1,6 +1,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { expect, test, type Page } from "@playwright/test";
 import { ESSAY_ESTIMATE_DISCLAIMER } from "../src/contracts/essay";
+import { essayFeedbackFixture } from "../src/contracts/fixtures";
 
 /**
  * Faixa D, redação por partes (T19, KAN-50). O servidor sob teste precisa de AI_PROVIDER=fake.
@@ -154,5 +155,148 @@ test.describe("redação", () => {
     await page.goto(`/redacao/${created[0]}`);
     await expect(page.getByText(ESSAY_ESTIMATE_DISCLAIMER)).toBeVisible();
     expect(await overflow()).toBeLessThanOrEqual(0);
+  });
+});
+
+/**
+ * T20 (KAN-51): sugestões de competência fraca e exemplo gravado com a IA desligada.
+ * Precisa de NEXT_PUBLIC_SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY (semeiam e limpam os dados).
+ */
+test.describe("redação: sugestões e kill switch", () => {
+  test.skip(!email || !password || !supaUrl || !serviceKey, `${SKIP_REASON} Também precisa da service role.`);
+
+  const admin = () => createClient(supaUrl as string, serviceKey as string, { auth: { persistSession: false } });
+  const createdSubmissions: string[] = [];
+  const tempUsers: string[] = [];
+  const addedFromSuggestion: { userEmail: string; contentId: string }[] = [];
+
+  async function suggestion() {
+    const { data, error } = await admin()
+      .from("competency_contents")
+      .select("competency, content_id, contents(slug, title)")
+      .order("position")
+      .limit(1)
+      .single();
+    if (error || !data?.contents) throw new Error("sem competency_contents semeada");
+    const c = data.contents as unknown as { slug: string; title: string };
+    return { competency: data.competency as 1 | 2 | 3 | 4 | 5, contentId: data.content_id, slug: c.slug, title: c.title };
+  }
+
+  async function seedFeedback(userId: string) {
+    const sb = admin();
+    const s = await suggestion();
+    const { data: topic } = await sb.from("essay_topics").select("id").limit(1).single();
+    const { data: sub, error } = await sb
+      .from("essay_submissions")
+      .insert({ user_id: userId, topic_id: topic!.id, part: "introduction", body: TEXT, status: "completed" })
+      .select("id")
+      .single();
+    if (error || !sub) throw new Error("falha ao semear a redação");
+    createdSubmissions.push(sub.id);
+    const payload = { ...essayFeedbackFixture, weakCompetencies: [s.competency], suggestions: [s] };
+    const fb = await sb.from("essay_feedbacks").insert({
+      submission_id: sub.id,
+      model_key: payload.modelKey,
+      prompt_version: payload.promptVersion,
+      payload,
+      total_estimate: payload.totalEstimate,
+    });
+    if (fb.error) throw new Error("falha ao semear o retorno");
+    return { submissionId: sub.id, suggestion: s };
+  }
+
+  test.afterAll(async () => {
+    const sb = admin();
+    await sb.from("essay_feedbacks").delete().in("submission_id", createdSubmissions);
+    await sb.from("essay_submissions").delete().in("id", createdSubmissions);
+    for (const id of tempUsers) await sb.auth.admin.deleteUser(id);
+    for (const a of addedFromSuggestion) {
+      const { data: users } = await sb.auth.admin.listUsers({ perPage: 1000 });
+      const uid = users.users.find((u) => u.email === a.userEmail)?.id;
+      if (!uid) continue;
+      const { data: journeys } = await sb.from("journeys").select("id").eq("user_id", uid);
+      await sb
+        .from("journey_contents")
+        .delete()
+        .in("journey_id", (journeys ?? []).map((j) => j.id))
+        .eq("content_id", a.contentId)
+        .eq("added_from", "essay_suggestion");
+    }
+  });
+
+  async function demoUserId() {
+    const { data } = await admin().auth.admin.listUsers({ perPage: 1000 });
+    const id = data.users.find((u) => u.email === email)?.id;
+    if (!id) throw new Error("conta de teste não encontrada");
+    return id;
+  }
+
+  test("competência fraca: sugere conteúdo e adiciona à Jornada só no clique", async ({ page }) => {
+    const { submissionId, suggestion: s } = await seedFeedback(await demoUserId());
+    await login(page);
+    await page.goto(`/redacao/${submissionId}`);
+    await expect(page.getByRole("heading", { name: "Conteúdos do Mapa para praticar" })).toBeVisible();
+    const add = page.getByRole("button", { name: `Adicionar à Jornada: ${s.title}` });
+    await expect(add).toBeVisible();
+    // Limpeza registrada antes do clique; só apaga linhas added_from=essay_suggestion.
+    addedFromSuggestion.push({ userEmail: email as string, contentId: s.contentId });
+    await add.click();
+    await expect(page.getByRole("status").filter({ hasText: s.title })).toContainText(
+      /Adicionado à sua Jornada|Já está na sua Jornada/,
+    );
+  });
+
+  test("sem Jornada ativa: leva a /jornada/nova com o conteúdo escolhido", async ({ page }) => {
+    const tempEmail = `e2e-t20-${Date.now()}@example.com`;
+    const tempPassword = crypto.randomUUID();
+    const { data, error } = await admin().auth.admin.createUser({
+      email: tempEmail,
+      password: tempPassword,
+      email_confirm: true,
+    });
+    if (error || !data.user) throw new Error("não criou o aluno de teste");
+    tempUsers.push(data.user.id);
+    const { submissionId, suggestion: s } = await seedFeedback(data.user.id);
+
+    await page.goto("/entrar");
+    await page.getByLabel("E-mail").fill(tempEmail);
+    await page.getByLabel("Senha").fill(tempPassword);
+    await page.getByRole("button", { name: "Entrar", exact: true }).click();
+    await page.waitForURL((u) => !u.pathname.startsWith("/entrar"));
+
+    await page.goto(`/redacao/${submissionId}`);
+    await page.getByRole("button", { name: `Adicionar à Jornada: ${s.title}` }).click();
+    await page.waitForURL(/\/jornada\/nova/);
+    expect(new URL(page.url()).searchParams.get("conteudos")).toBe(s.slug);
+  });
+
+  test("IA desligada: aviso e exemplo rotulado, sem erro técnico, e a rota também bloqueia", async ({ page }) => {
+    // Mexe no kill switch global: só em banco local e só se o valor anterior foi lido.
+    expect(supaUrl).toMatch(/^https?:\/\/(127\.0\.0\.1|localhost)[:/]/);
+    const sb = admin();
+    const { data: before, error: readError } = await sb.from("app_config").select("value").eq("key", "ai_enabled").single();
+    expect(readError).toBeNull();
+    const off = await sb.from("app_config").update({ value: false }).eq("key", "ai_enabled");
+    expect(off.error).toBeNull();
+    try {
+      await login(page);
+      await page.goto("/redacao");
+      await expect(page.getByText("A correção por IA está indisponível no momento")).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Exemplo de retorno" })).toBeVisible();
+      await expect(page.getByText(/Retorno de exemplo, escrito para a demonstração/)).toBeVisible();
+      await expect(send(page)).toBeDisabled();
+      await expect(page.getByText(/Falha ao|stack trace/i)).toHaveCount(0);
+
+      const { data: topic } = await sb.from("essay_topics").select("id").limit(1).single();
+      const res = await page.request.post("/api/essays/feedback", {
+        data: { topicId: topic!.id, part: "introduction", text: TEXT },
+      });
+      expect(res.ok()).toBe(false);
+      expect((await res.json()).error.code).toBe("AI_DISABLED");
+    } finally {
+      await sb.from("app_config").update({ value: before!.value }).eq("key", "ai_enabled");
+    }
+    await page.goto("/redacao");
+    await expect(page.getByRole("heading", { name: "Exemplo de retorno" })).toHaveCount(0);
   });
 });
