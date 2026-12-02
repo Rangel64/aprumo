@@ -43,6 +43,7 @@ export function EssayForm({ topics, quota, minChars, maxChars, practiced }: Prop
   const [pending, setPending] = useState(false);
   const sending = useRef(false);
   const textRef = useRef<HTMLTextAreaElement>(null);
+  const noticeRef = useRef<HTMLParagraphElement>(null);
 
   const topic = topics.find((t) => t.id === topicId) ?? topics[0];
   const key = `${topic.id}:${part}`;
@@ -85,6 +86,8 @@ export function EssayForm({ topics, quota, minChars, maxChars, practiced }: Prop
     }
     sending.current = false;
     setPending(false);
+    // O aviso recebe o foco depois de renderizar, para o erro ser lido e "Tentar de novo" ficar à mão.
+    requestAnimationFrame(() => noticeRef.current?.focus());
     router.refresh(); // Atualiza o contador sem apagar o texto.
   }
 
@@ -221,9 +224,21 @@ export function EssayForm({ topics, quota, minChars, maxChars, practiced }: Prop
               {pending ? (
                 <p className="font-bold text-purple-text">Corrigindo sua redação...</p>
               ) : blocked ? (
-                <p className="rounded-md bg-orange-light p-3 font-bold text-ink">{blocked}</p>
+                <p
+                  ref={noticeRef}
+                  tabIndex={-1}
+                  className="rounded-md bg-orange-light p-3 font-bold text-ink outline-none"
+                >
+                  {blocked}
+                </p>
               ) : error ? (
-                <p className="rounded-md bg-coral-light p-3 font-bold text-ink">{error.message}</p>
+                <p
+                  ref={noticeRef}
+                  tabIndex={-1}
+                  className="rounded-md bg-coral-light p-3 font-bold text-ink outline-none"
+                >
+                  {error.message}
+                </p>
               ) : guidance ? (
                 <p className="rounded-md bg-yellow-light p-3 font-bold text-ink">{guidance}</p>
               ) : null}

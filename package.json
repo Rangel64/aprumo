@@ -15,7 +15,8 @@
     "seed": "tsx scripts/seed.ts",
     "seed:config": "tsx scripts/seed-config.ts",
     "rls:check": "tsx scripts/rls-check.ts",
-    "eval:essay": "tsx scripts/eval-essay.ts"
+    "eval:essay": "tsx scripts/eval-essay.ts",
+    "latency:essay": "tsx scripts/measure-essay-latency.ts"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.107",
