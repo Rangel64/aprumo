@@ -7,6 +7,8 @@ import {
   quotaLabel,
   readSubmitError,
   sampleNotice,
+  showExample,
+  groupSuggestions,
   submissionState,
   textProblem,
 } from "../essay-model";
@@ -37,6 +39,8 @@ describe("contador e bloqueio", () => {
     expect(blockReason(quota)).toBeNull();
     expect(blockReason({ ...quota, remaining: 0 })).toMatch(/todos os retornos/);
     expect(blockReason({ ...quota, globalAvailable: false })).toMatch(/indisponível/);
+    // Sem usos e com a IA fora do ar: vale o aviso de indisponibilidade.
+    expect(blockReason({ ...quota, remaining: 0, globalAvailable: false })).toMatch(/indisponível/);
   });
 });
 
@@ -84,5 +88,31 @@ describe("submissionState", () => {
   it("failed, ou completed sem retorno, é não concluída", () => {
     expect(submissionState({ status: "failed", hasFeedback: false, createdAt: at(0), now })).toBe("failed");
     expect(submissionState({ status: "completed", hasFeedback: false, createdAt: at(0), now })).toBe("failed");
+  });
+});
+
+describe("exemplo e sugestões (T20)", () => {
+  it("mostra o exemplo só quando a IA não está disponível globalmente", () => {
+    expect(showExample({ used: 0, limit: 3, remaining: 3, globalAvailable: false })).toBe(true);
+    expect(showExample({ used: 3, limit: 3, remaining: 0, globalAvailable: true })).toBe(false);
+  });
+
+  const s = (competency: 1 | 2 | 3 | 4 | 5, slug: string) => ({
+    competency,
+    contentId: "00000000-0000-4000-8000-000000000001",
+    slug,
+    title: slug,
+  });
+
+  it("agrupa por competência, na ordem recebida, sem repetir o conteúdo", () => {
+    const groups = groupSuggestions([s(4, "a"), s(4, "b"), s(4, "a"), s(1, "a")]);
+    expect(groups.map((g) => [g.competency, g.items.map((i) => i.slug)])).toEqual([
+      [4, ["a", "b"]],
+      [1, ["a"]],
+    ]);
+  });
+
+  it("sem sugestões, sem grupos (nada é prometido)", () => {
+    expect(groupSuggestions([])).toEqual([]);
   });
 });
