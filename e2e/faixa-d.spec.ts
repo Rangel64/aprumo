@@ -97,6 +97,7 @@ test.describe("redação", () => {
     await editor(page).fill(TEXT);
     await send(page).click();
     await expect(status(page)).toHaveText("A correção por IA está indisponível.");
+    await expect(status(page).getByText("A correção por IA está indisponível.")).toBeFocused();
     await expect(page.getByRole("button", { name: "Tentar de novo" })).toBeEnabled();
     await expect(editor(page)).toHaveValue(TEXT);
   });
