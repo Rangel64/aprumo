@@ -2,6 +2,7 @@
 
 ## [Não lançado]
 ### Adicionado
+- T22 (KAN-53, US-045 e US-046): smoke do fluxo principal e README completo; smoke em produÃ§Ã£o e monitor de uptime pendentes da T8 (M-064)
 - T21 (KAN-52, US-042): foco no aviso de falha da redaÃ§Ã£o, Fake com atraso e falha para teste e script latency:essay para medir p50 e p95; mediÃ§Ã£o real pendente da chave do provedor (M-063)
 - T20 (KAN-51, US-043 e US-044): sugestÃµes de conteÃºdo do Mapa para competÃªncia fraca com Adicionar Ã  Jornada e exemplo gravado quando a IA estÃ¡ desligada ou o teto foi atingido; e2e 32 de 32 em Supabase local; kill switch no aprumo-dev nÃ£o verificado (M-062)
 - T19 (KAN-50, US-042 e US-043): telas /redacao e /redacao/[id] com IA fake, 3 partes, aviso de demonstraÃ§Ã£o e e2e 29 de 29 em Supabase local (M-061)
